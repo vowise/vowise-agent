@@ -1,0 +1,74 @@
+{
+  "name": "@vowise/agent",
+  "version": "0.1.0",
+  "description": "Vowise CLI, Agent Skill, and OAuth 2.1 Remote MCP connector — Personal Voice Context, Judgment Layer, and Voice-to-Video for AI Agents.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Vowise <support@vowise.com>",
+  "homepage": "https://www.vowise.com/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jasoncym/vowise-agent.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jasoncym/vowise-agent/issues"
+  },
+  "bin": {
+    "vowise": "./bin/vowise.mjs",
+    "vowise-agent": "./bin/vowise.mjs"
+  },
+  "exports": {
+    ".": "./src/client.mjs",
+    "./config": "./src/config.mjs",
+    "./oauth": "./src/oauth.mjs",
+    "./xray": "./src/xray.mjs",
+    "./mcp-stdio": "./src/mcp-stdio.mjs"
+  },
+  "files": [
+    "bin",
+    "src",
+    "skills",
+    "assets",
+    "scripts/sync-skill.mjs",
+    "scripts/verify-manifests.mjs",
+    "SKILL.md",
+    "GEMINI.md",
+    "README.md",
+    "LICENSE",
+    "mcp.json",
+    "gemini-extension.json",
+    "chatgpt-connector-manifest.json",
+    ".claude-plugin",
+    ".cursor-plugin",
+    ".grok-plugin"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "sync-skill": "node scripts/sync-skill.mjs",
+    "verify:manifests": "node scripts/verify-manifests.mjs",
+    "prepack": "npm run verify:manifests"
+  },
+  "keywords": [
+    "vowise",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "agent-skill",
+    "claude-code",
+    "chatgpt",
+    "cursor",
+    "gemini-cli",
+    "openclaw",
+    "skills-sh",
+    "voice-journal",
+    "personal-context",
+    "judgment-layer",
+    "decision-xray",
+    "voice-to-video",
+    "oauth2",
+    "cli"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "vowise",
+  "version": "0.1.0",
+  "description": "Personal Voice Context, Judgment Layer, Decision X-Ray, and Voice-to-Video for AI agents via OAuth 2.1 Remote MCP.",
+  "author": {
+    "name": "Vowise",
+    "email": "support@vowise.com",
+    "url": "https://www.vowise.com"
+  },
+  "homepage": "https://www.vowise.com/mcp/",
+  "repository": "https://github.com/jasoncym/vowise-agent",
+  "license": "MIT",
+  "logo": "assets/logo.svg",
+  "keywords": [
+    "vowise",
+    "voice memory",
+    "personal context",
+    "judgment layer",
+    "voice journal",
+    "voice to video",
+    "decision xray",
+    "mcp"
+  ],
+  "skills": [
+    "./skills/vowise"
+  ],
+  "mcpServers": {
+    "vowise": {
+      "type": "http",
+      "url": "https://www.vowise.com/api/v1/agent/mcp",
+      "note": "Official Vowise Remote MCP server (Streamable HTTP). Authenticates via OAuth 2.1 + PKCE + Dynamic Client Registration on first connection with no API key required."
+    }
+  }
+}

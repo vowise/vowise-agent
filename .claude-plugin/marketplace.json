@@ -1,0 +1,22 @@
+{
+  "name": "vowise-agent",
+  "owner": {
+    "name": "Vowise",
+    "email": "support@vowise.com"
+  },
+  "metadata": {
+    "description": "Official Vowise plugin marketplace — Personal Voice Context, Judgment Layer, and Voice-to-Video via OAuth 2.1 Remote MCP.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "vowise",
+      "description": "Give Claude access to your Vowise voice journals, Favorites, active Matters, Personal Judgment principles, web Captures, and Content Studio voice-to-video drafts via zero-key OAuth 2.1 Remote MCP.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/vowise"
+      ]
+    }
+  ]
+}

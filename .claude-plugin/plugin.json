@@ -1,0 +1,28 @@
+{
+  "name": "vowise",
+  "version": "0.1.0",
+  "description": "Personal Voice Context, Judgment Layer, Matters, Decision X-Ray, and Voice-to-Video for Claude. Connects via OAuth 2.1 Remote MCP (zero API keys) and bundles the Vowise agent skill.",
+  "author": {
+    "name": "Vowise",
+    "email": "support@vowise.com",
+    "url": "https://www.vowise.com"
+  },
+  "homepage": "https://www.vowise.com/mcp/",
+  "repository": "https://github.com/jasoncym/vowise-agent",
+  "license": "MIT",
+  "skills": [
+    "./skills/vowise"
+  ],
+  "mcpServers": "./.claude-plugin/.mcp.json",
+  "keywords": [
+    "vowise",
+    "voice-journal",
+    "personal-context",
+    "judgment-layer",
+    "decision-xray",
+    "voice-to-video",
+    "mcp",
+    "oauth2",
+    "memory"
+  ]
+}

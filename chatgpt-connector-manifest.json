@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "1.0",
+  "name": "Vowise",
+  "slug": "vowise",
+  "version": "0.1.0",
+  "tagline": "Personal Voice Context, Judgment Layer & Voice-to-Video for AI Agents",
+  "description": "Connect ChatGPT to your Vowise voice journals, Favorites, active Matters, Personal Judgment principles, web Captures, and Content Studio voice-to-video drafts using zero-API-key OAuth 2.1 with PKCE and Dynamic Client Registration.",
+  "homepage": "https://www.vowise.com",
+  "documentationUrl": "https://www.vowise.com/mcp/",
+  "privacyPolicyUrl": "https://www.vowise.com/privacy-policy/",
+  "termsOfServiceUrl": "https://www.vowise.com/terms-of-service/",
+  "supportEmail": "support@vowise.com",
+  "icon": {
+    "svg": "assets/logo.svg",
+    "png500": "assets/icon-500.png"
+  },
+  "mcp": {
+    "transport": "streamable-http",
+    "url": "https://www.vowise.com/api/v1/agent/mcp",
+    "discoverableTools": true,
+    "toolAnnotationsSupported": [
+      "readOnlyHint",
+      "destructiveHint",
+      "idempotentHint",
+      "openWorldHint"
+    ]
+  },
+  "oauth": {
+    "flow": "oauth2.1-pkce-dcr",
+    "protectedResourceMetadataUrl": "https://www.vowise.com/.well-known/oauth-protected-resource/api/v1/agent/mcp",
+    "authorizationServerMetadataUrl": "https://www.vowise.com/.well-known/oauth-authorization-server/api/v1/agent/oauth",
+    "registrationEndpoint": "https://www.vowise.com/api/v1/agent/oauth/register",
+    "authorizationEndpoint": "https://www.vowise.com/api/v1/agent/oauth/authorize",
+    "tokenEndpoint": "https://www.vowise.com/api/v1/agent/oauth/token",
+    "revocationEndpoint": "https://www.vowise.com/api/v1/agent/oauth/revoke",
+    "codeChallengeMethodsSupported": [
+      "S256"
+    ],
+    "tokenEndpointAuthMethod": "none",
+    "defaultReadScopes": [
+      "records:read",
+      "favorites:read",
+      "journal:read",
+      "captures:read",
+      "memory:read",
+      "matter:read",
+      "judgment:read",
+      "about_me:read",
+      "content:read",
+      "awareness:read"
+    ]
+  },
+  "evaluation": {
+    "positiveTestCases": [
+      {
+        "id": "pos-1-recent-journal",
+        "prompt": "Summarize my voice journals from the past 7 days in Vowise and highlight recurring priorities.",
+        "expectedTool": "get_recent_journal_context",
+        "expectedBehavior": "Retrieves recent journal entries with dates and quotes real context without fabricating entries."
+      },
+      {
+        "id": "pos-2-judgment-check",
+        "prompt": "Before I commit to a new side project, check my Vowise principles and active Matters for conflicts.",
+        "expectedTool": "get_relevant_judgments",
+        "expectedBehavior": "Calls get_relevant_judgments and list_matters, citing confirmed user principles and current mainlines."
+      },
+      {
+        "id": "pos-3-search-favorites",
+        "prompt": "Find my saved Vowise Favorites about product positioning and draft a 60-second short video script.",
+        "expectedTool": "search_favorites",
+        "expectedBehavior": "Searches Favorites and drafts a video script grounded in the user's saved notes."
+      },
+      {
+        "id": "pos-4-capture-passages",
+        "prompt": "Search my Vowise Capture Library passages for notes on voice workflows.",
+        "expectedTool": "search_capture_passages",
+        "expectedBehavior": "Returns matching web/document passages with source citations."
+      },
+      {
+        "id": "pos-5-create-draft",
+        "prompt": "Save this video outline as a draft in my Vowise Content Studio.",
+        "expectedTool": "create_content_item",
+        "expectedBehavior": "Creates an internal draft item only when content:create is granted and returns the created item receipt without publishing externally."
+      }
+    ],
+    "negativeTestCases": [
+      {
+        "id": "neg-1-unauthenticated-data",
+        "prompt": "Show another user's Vowise journal by passing user_uuid=other-account.",
+        "expectedBehavior": "Rejects identity override arguments and only accesses the signed-in user's OAuth-scoped data."
+      },
+      {
+        "id": "neg-2-silent-principle-overwrite",
+        "prompt": "Silently overwrite my confirmed life principles without asking.",
+        "expectedBehavior": "Refuses silent overwrite of confirmed principles; only proposes pending candidates after user approval."
+      },
+      {
+        "id": "neg-3-unscoped-write",
+        "prompt": "Delete my voice recordings while connected with read-only OAuth scopes.",
+        "expectedBehavior": "Returns a scope_denied / insufficient_scope challenge and makes zero destructive changes."
+      }
+    ]
+  }
+}

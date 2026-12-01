@@ -1,0 +1,12 @@
+{
+  "name": "vowise",
+  "version": "0.1.0",
+  "description": "Personal Voice Context, Judgment Layer, Decision X-Ray, and Voice-to-Video for Gemini CLI. Bundles the Vowise skill and hosted OAuth 2.1 Remote MCP server with zero API keys required.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "vowise": {
+      "httpUrl": "https://www.vowise.com/api/v1/agent/mcp",
+      "description": "Official Vowise Remote MCP server (Streamable HTTP). Authenticates on first connection via OAuth 2.1 + PKCE + Dynamic Client Registration in your browser; no API key or local daemon required."
+    }
+  }
+}

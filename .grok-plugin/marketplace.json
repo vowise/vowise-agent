@@ -1,0 +1,31 @@
+{
+  "name": "vowise-agent",
+  "description": "Vowise Personal Voice Context, Judgment Layer, and Voice-to-Video for AI agents via OAuth 2.1 Remote MCP.",
+  "owner": {
+    "name": "Vowise",
+    "email": "support@vowise.com"
+  },
+  "plugins": [
+    {
+      "name": "vowise",
+      "description": "Connect to your Vowise voice journals, Favorites, active Matters, Personal Judgment principles, web Captures, and Content Studio voice-to-video drafts via zero-key OAuth 2.1 Remote MCP.",
+      "category": "productivity",
+      "source": {
+        "type": "local",
+        "path": "./"
+      },
+      "homepage": "https://www.vowise.com/mcp/",
+      "keywords": [
+        "vowise",
+        "voice memory",
+        "personal context",
+        "judgment layer",
+        "voice to video",
+        "mcp"
+      ],
+      "domains": [
+        "vowise.com"
+      ]
+    }
+  ]
+}
