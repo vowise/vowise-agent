@@ -11,14 +11,14 @@
     {
       "name": "vowise",
       "source": "./",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "description": "Connect Cursor to your Vowise voice journals, Favorites, active Matters, Personal Judgment principles, web Captures, and Content Studio drafts with zero-key OAuth 2.1 Remote MCP.",
       "author": {
         "name": "Vowise",
         "email": "support@vowise.com"
       },
       "homepage": "https://www.vowise.com/mcp/",
-      "repository": "https://github.com/jasoncym/vowise-agent",
+      "repository": "https://github.com/vowise/vowise-agent",
       "license": "MIT",
       "logo": "assets/logo.svg",
       "category": "productivity",

@@ -1,6 +1,6 @@
 {
   "name": "@vowise/agent",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Vowise CLI, Agent Skill, and OAuth 2.1 Remote MCP connector — Personal Voice Context, Judgment Layer, and Voice-to-Video for AI Agents.",
   "type": "module",
   "license": "MIT",
@@ -8,10 +8,10 @@
   "homepage": "https://www.vowise.com/mcp/",
   "repository": {
     "type": "git",
-    "url": "https://github.com/jasoncym/vowise-agent.git"
+    "url": "https://github.com/vowise/vowise-agent.git"
   },
   "bugs": {
-    "url": "https://github.com/jasoncym/vowise-agent/issues"
+    "url": "https://github.com/vowise/vowise-agent/issues"
   },
   "bin": {
     "vowise": "./bin/vowise.mjs",

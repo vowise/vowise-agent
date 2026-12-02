@@ -6,7 +6,7 @@
   },
   "metadata": {
     "description": "Official Vowise plugin marketplace — Personal Voice Context, Judgment Layer, and Voice-to-Video via OAuth 2.1 Remote MCP.",
-    "version": "0.1.0"
+    "version": "0.1.1"
   },
   "plugins": [
     {

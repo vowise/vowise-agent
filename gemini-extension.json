@@ -1,6 +1,6 @@
 {
   "name": "vowise",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Personal Voice Context, Judgment Layer, Decision X-Ray, and Voice-to-Video for Gemini CLI. Bundles the Vowise skill and hosted OAuth 2.1 Remote MCP server with zero API keys required.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {

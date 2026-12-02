@@ -1,6 +1,6 @@
 {
   "name": "vowise",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Personal Voice Context, Judgment Layer, Decision X-Ray, and Voice-to-Video for AI agents via OAuth 2.1 Remote MCP.",
   "author": {
     "name": "Vowise",
@@ -8,7 +8,7 @@
     "url": "https://www.vowise.com"
   },
   "homepage": "https://www.vowise.com/mcp/",
-  "repository": "https://github.com/jasoncym/vowise-agent",
+  "repository": "https://github.com/vowise/vowise-agent",
   "license": "MIT",
   "logo": "assets/logo.svg",
   "keywords": [

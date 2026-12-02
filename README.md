@@ -34,7 +34,7 @@ Most AI agents start every chat with amnesia. They do not know what you talked t
 ### 1. Install the Agent Skill (`skills.sh` / OpenClaw / Claude Code / Cursor / Codex / Gemini)
 
 ```bash
-npx skills add jasoncym/vowise-agent
+npx skills add vowise/vowise-agent
 ```
 
 ### 2. Connect the Hosted Remote MCP Server (Zero API Key)
@@ -54,13 +54,13 @@ claude mcp add --transport http vowise https://www.vowise.com/api/v1/agent/mcp
 Or add the bundled Claude plugin marketplace from this repository:
 
 ```text
-/plugin marketplace add jasoncym/vowise-agent
+/plugin marketplace add vowise/vowise-agent
 ```
 
 #### Gemini CLI Extension
 
 ```bash
-gemini extensions install https://github.com/jasoncym/vowise-agent
+gemini extensions install https://github.com/vowise/vowise-agent
 ```
 
 #### Cursor (`.cursor/mcp.json`)
@@ -93,7 +93,7 @@ Requires Node.js 20+. Zero external runtime dependencies.
 
 ```bash
 # Run directly from GitHub or after installing @vowise/agent
-npx github:jasoncym/vowise-agent --help
+npx github:vowise/vowise-agent --help
 
 # Inspect live OAuth 2.1 metadata and supported scopes (no login needed)
 vowise auth discover

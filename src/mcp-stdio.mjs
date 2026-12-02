@@ -104,7 +104,7 @@ export async function runStdioBridge({
           result: {
             protocolVersion: SUPPORTED_PROTOCOL_VERSION,
             capabilities: { tools: {} },
-            serverInfo: { name: "vowise-agent-stdio-bridge", version: "0.1.0" },
+            serverInfo: { name: "vowise-agent-stdio-bridge", version: "0.1.1" },
           },
         });
         continue;

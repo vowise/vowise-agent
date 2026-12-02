@@ -81,7 +81,7 @@ export function buildClientConfigSnippet(clientName = "generic", origin) {
     case "gemini-cli":
       return {
         client: "gemini-cli",
-        installExtension: "gemini extensions install https://github.com/jasoncym/vowise-agent",
+        installExtension: "gemini extensions install https://github.com/vowise/vowise-agent",
         settingsSnippet: {
           mcpServers: {
             vowise: { httpUrl: mcpUrl },
@@ -103,7 +103,7 @@ export function buildClientConfigSnippet(clientName = "generic", origin) {
     case "openclaw":
       return {
         client: "openclaw",
-        installSkill: "npx skills add jasoncym/vowise-agent",
+        installSkill: "npx skills add vowise/vowise-agent",
         remoteMcpUrl: mcpUrl,
       };
     default:

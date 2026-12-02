@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "name": "Vowise",
   "slug": "vowise",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "tagline": "Personal Voice Context, Judgment Layer & Voice-to-Video for AI Agents",
   "description": "Connect ChatGPT to your Vowise voice journals, Favorites, active Matters, Personal Judgment principles, web Captures, and Content Studio voice-to-video drafts using zero-API-key OAuth 2.1 with PKCE and Dynamic Client Registration.",
   "homepage": "https://www.vowise.com",
