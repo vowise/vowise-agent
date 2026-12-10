@@ -24,7 +24,7 @@ function walkFiles(dir) {
 test("all official marketplace manifests, skill parity, and official logo hashes pass", () => {
   const res = verifyAllManifests();
   assert.equal(res.ok, true);
-  assert.equal(res.checked, 8);
+  assert.equal(res.checked, 10);
 });
 
 test("public repository contains zero embedded credentials, private keys, or local home paths", () => {

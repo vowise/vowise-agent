@@ -1,0 +1,55 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "vowise",
+  "version": "0.2.0",
+  "description": "Personal voice journals, saved Favorites, active Matters, learned memory, and confirmed decision principles via zero-key OAuth 2.1 Remote MCP (?profile=brain: 16 core tools plus on-demand access to all 116).",
+  "author": {
+    "name": "Vowise",
+    "email": "support@vowise.com",
+    "url": "https://www.vowise.com"
+  },
+  "homepage": "https://www.vowise.com/mcp/",
+  "repository": "https://github.com/vowise/vowise-agent",
+  "license": "MIT",
+  "keywords": [
+    "vowise",
+    "voice-journal",
+    "personal-memory",
+    "decision-principles",
+    "mcp",
+    "oauth2",
+    "productivity"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "commerce": false,
+      "interface": {
+        "displayName": "Vowise",
+        "shortDescription": "Voice memory & judgment layer",
+        "longDescription": "Vowise connects ChatGPT and Codex to your personal voice brain: spoken daily journals, saved Favorites, active Matters, learned memory, and confirmed decision principles, all authenticated via zero-key OAuth 2.1 + PKCE.\n\nWith the focused `?profile=brain` connector (16 core tools + 3 capability-router tools = 19 slots), you can:\n1. Pull an instant briefing on your priorities, active Matters, and standing decision rules (`get_personal_brain_brief`).\n2. Search and read your recent voice journals and transcripts with real dates (`list_journal_entries`, `get_journal_entry`, `get_record`).\n3. Look up Favorites, Matters, and cross-session learned memory before committing to new work (`search_favorites`, `get_matter`, `list_matters`, `search_learned_memory`).\n4. Make reversible edits when you grant write scopes (`create_or_append_journal_entry`, `update_journal_entry`, `create_favorite`, `update_favorite`, `create_matter`, `update_matter`, `add_or_update_learned_memory`, `propose_judgment_candidate`).\n5. Discover and call any of the 116 visible tools on demand, including Content Studio and Campaigns previews (`discover_vowise_tools`, `call_vowise_read_tool`, `call_vowise_action_tool`).\n\nControl & Privacy:\n- Default `personal_brain_readonly` preset grants 7 read-only scopes; optional `collaborative_readwrite` adds 6 reversible write scopes (13 total) and excludes deletes, health, people-sensitive scopes, and automatic posting.\n- Tools outside your granted scopes return `scope_denied` and ask for incremental approval.\n- Manage or revoke connected clients anytime at https://www.vowise.com/settings/connections.\n\nRequires a Vowise account. Eligible new Web accounts start with 300 free credits (7 days) to test voice capture and AI workflows; optional paid plans are listed at https://www.vowise.com/pricing/.",
+        "developerName": "Vowise",
+        "category": "Productivity",
+        "capabilities": [
+          "Read",
+          "Write"
+        ],
+        "websiteURL": "https://www.vowise.com/mcp/",
+        "supportURL": "https://www.vowise.com/contact/",
+        "privacyPolicyURL": "https://www.vowise.com/privacy-policy/",
+        "termsOfServiceURL": "https://www.vowise.com/terms-of-service/",
+        "logo": "./assets/logo-light-512.png",
+        "logoDark": "./assets/logo-dark-512.png",
+        "composerIcon": "./assets/composer-light-256.png",
+        "composerIconDark": "./assets/composer-dark-256.png",
+        "brandColor": "#0B4F6C",
+        "brandColorDark": "#4FD1C5",
+        "defaultPrompt": [
+          "Give me a quick briefing on my Vowise personal brain, active Matters, and confirmed decision principles.",
+          "List my Vowise voice journals from the past 7 days and read the latest entry in full.",
+          "Search my Vowise Favorites for notes about pricing and positioning."
+        ]
+      }
+    }
+  }
+}

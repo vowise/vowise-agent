@@ -1,6 +1,6 @@
 {
   "vowise": {
     "type": "http",
-    "url": "https://www.vowise.com/api/v1/agent/mcp"
+    "url": "https://www.vowise.com/api/v1/agent/mcp?profile=brain"
   }
 }

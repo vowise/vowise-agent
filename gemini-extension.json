@@ -1,12 +1,12 @@
 {
   "name": "vowise",
-  "version": "0.1.1",
-  "description": "Personal Voice Context, Judgment Layer, Decision X-Ray, and Voice-to-Video for Gemini CLI. Bundles the Vowise skill and hosted OAuth 2.1 Remote MCP server with zero API keys required.",
+  "version": "0.2.0",
+  "description": "Personal Voice Brain & Decision Memory for Gemini CLI (?profile=brain, 16 core tools + 3 router tools). Bundles the Vowise skills and hosted OAuth 2.1 Remote MCP server with zero API keys required.",
   "contextFileName": "GEMINI.md",
   "mcpServers": {
     "vowise": {
-      "httpUrl": "https://www.vowise.com/api/v1/agent/mcp",
-      "description": "Official Vowise Remote MCP server (Streamable HTTP). Authenticates on first connection via OAuth 2.1 + PKCE + Dynamic Client Registration in your browser; no API key or local daemon required."
+      "httpUrl": "https://www.vowise.com/api/v1/agent/mcp?profile=brain",
+      "description": "Official Vowise Remote MCP server (Streamable HTTP, ?profile=brain: 16 core tools + 3 router tools reaching all 116 visible tools). Authenticates on first connection via OAuth 2.1 + PKCE + Dynamic Client Registration with 7 default read-only scopes; missing scopes trigger Step-Up OAuth, and the full endpoint /api/v1/agent/mcp remains available."
     }
   }
 }

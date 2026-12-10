@@ -5,17 +5,19 @@
     "email": "support@vowise.com"
   },
   "metadata": {
-    "description": "Official Vowise plugin marketplace — Personal Voice Context, Judgment Layer, and Voice-to-Video via OAuth 2.1 Remote MCP.",
-    "version": "0.1.1"
+    "description": "Official Vowise plugin marketplace — Personal Voice Brain & Decision Memory via OAuth 2.1 Remote MCP (?profile=brain).",
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "vowise",
-      "description": "Give Claude access to your Vowise voice journals, Favorites, active Matters, Personal Judgment principles, web Captures, and Content Studio voice-to-video drafts via zero-key OAuth 2.1 Remote MCP.",
+      "description": "Give Claude your Vowise voice journals, Favorites, active Matters, learned memory, and confirmed decision principles via zero-key OAuth 2.1 Remote MCP (?profile=brain), with on-demand Content Studio and Campaigns tools through progressive discovery.",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/vowise"
+        "./skills/vowise",
+        "./skills/get-started",
+        "./skills/voice-to-content"
       ]
     }
   ]

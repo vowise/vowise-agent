@@ -1,6 +1,6 @@
 {
   "name": "vowise-agent",
-  "description": "Vowise Personal Voice Context, Judgment Layer, and Voice-to-Video for AI agents via OAuth 2.1 Remote MCP.",
+  "description": "Vowise Personal Voice Brain & Decision Memory for AI agents via OAuth 2.1 Remote MCP (?profile=brain).",
   "owner": {
     "name": "Vowise",
     "email": "support@vowise.com"

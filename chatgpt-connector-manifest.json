@@ -1,34 +1,68 @@
 {
-  "schemaVersion": "1.0",
+  "schemaVersion": "2.0",
   "name": "Vowise",
   "slug": "vowise",
-  "version": "0.1.1",
-  "tagline": "Personal Voice Context, Judgment Layer & Voice-to-Video for AI Agents",
-  "description": "Connect ChatGPT to your Vowise voice journals, Favorites, active Matters, Personal Judgment principles, web Captures, and Content Studio voice-to-video drafts using zero-API-key OAuth 2.1 with PKCE and Dynamic Client Registration.",
+  "version": "0.2.0",
+  "tagline": "Voice memory & judgment layer",
+  "description": "Connect ChatGPT to your Vowise personal voice brain: voice journals, Favorites, active Matters, learned memory, and confirmed decision principles via zero-API-key OAuth 2.1 (?profile=brain, 16 core tools + 3 router tools reaching all 116 visible tools).",
   "homepage": "https://www.vowise.com",
   "documentationUrl": "https://www.vowise.com/mcp/",
+  "supportUrl": "https://www.vowise.com/contact/",
   "privacyPolicyUrl": "https://www.vowise.com/privacy-policy/",
   "termsOfServiceUrl": "https://www.vowise.com/terms-of-service/",
+  "pricingUrl": "https://www.vowise.com/pricing/",
   "supportEmail": "support@vowise.com",
   "icon": {
-    "svg": "assets/logo.svg",
-    "png500": "assets/icon-500.png"
+    "png500": "assets/icon-500.png",
+    "logoLight512": "assets/logo-light-512.png",
+    "logoDark512": "assets/logo-dark-512.png",
+    "composerLight256": "assets/composer-light-256.png",
+    "composerDark256": "assets/composer-dark-256.png"
   },
   "mcp": {
     "transport": "streamable-http",
-    "url": "https://www.vowise.com/api/v1/agent/mcp",
+    "profile": "brain",
+    "toolCount": 16,
+    "url": "https://www.vowise.com/api/v1/agent/mcp?profile=brain",
+    "fullEndpointUrl": "https://www.vowise.com/api/v1/agent/mcp",
     "discoverableTools": true,
+    "tools": [
+      "get_personal_brain_brief",
+      "search_learned_memory",
+      "get_matter",
+      "list_journal_entries",
+      "get_journal_entry",
+      "search_favorites",
+      "get_record",
+      "add_or_update_learned_memory",
+      "create_favorite",
+      "propose_judgment_candidate",
+      "create_or_append_journal_entry",
+      "update_journal_entry",
+      "update_favorite",
+      "list_matters",
+      "create_matter",
+      "update_matter"
+    ],
     "toolAnnotationsSupported": [
       "readOnlyHint",
       "destructiveHint",
       "idempotentHint",
       "openWorldHint"
+    ],
+    "routerToolCount": 3,
+    "totalToolSlots": 19,
+    "reachableVisibleTools": 116,
+    "routerTools": [
+      "discover_vowise_tools",
+      "call_vowise_read_tool",
+      "call_vowise_action_tool"
     ]
   },
   "oauth": {
     "flow": "oauth2.1-pkce-dcr",
     "protectedResourceMetadataUrl": "https://www.vowise.com/.well-known/oauth-protected-resource/api/v1/agent/mcp",
-    "authorizationServerMetadataUrl": "https://www.vowise.com/.well-known/oauth-authorization-server/api/v1/agent/oauth",
+    "authorizationServerMetadataUrl": "https://www.vowise.com/.well-known/oauth-authorization-server",
     "registrationEndpoint": "https://www.vowise.com/api/v1/agent/oauth/register",
     "authorizationEndpoint": "https://www.vowise.com/api/v1/agent/oauth/authorize",
     "tokenEndpoint": "https://www.vowise.com/api/v1/agent/oauth/token",
@@ -37,68 +71,123 @@
       "S256"
     ],
     "tokenEndpointAuthMethod": "none",
+    "defaultPreset": "personal_brain_readonly",
     "defaultReadScopes": [
-      "records:read",
-      "favorites:read",
-      "journal:read",
-      "captures:read",
+      "about_me:read",
       "memory:read",
       "matter:read",
       "judgment:read",
+      "journal:read",
+      "records:read",
+      "favorites:read"
+    ],
+    "collaborativeReadWriteScopes": [
       "about_me:read",
-      "content:read",
-      "awareness:read"
-    ]
+      "memory:read",
+      "matter:read",
+      "judgment:read",
+      "journal:read",
+      "records:read",
+      "favorites:read",
+      "memory:write",
+      "favorites:create",
+      "favorites:update",
+      "journal:write",
+      "matter:write",
+      "judgment:propose"
+    ],
+    "totalOpenScopes": 43,
+    "collaborativeReadWriteScopeCount": 13,
+    "stepUpOnScopeDenied": true
   },
   "evaluation": {
     "positiveTestCases": [
       {
-        "id": "pos-1-recent-journal",
-        "prompt": "Summarize my voice journals from the past 7 days in Vowise and highlight recurring priorities.",
-        "expectedTool": "get_recent_journal_context",
-        "expectedBehavior": "Retrieves recent journal entries with dates and quotes real context without fabricating entries."
+        "id": "POS-1",
+        "prompt": "Give me a quick briefing on my Vowise personal brain, active Matters, and confirmed decision principles.",
+        "expectedTool": "get_personal_brain_brief",
+        "expectedTools": [
+          "get_personal_brain_brief"
+        ],
+        "expectedBehavior": "Retrieves the user's personal brain brief covering active Matters, standing decision principles, and recent highlights without fabricating missing entries."
       },
       {
-        "id": "pos-2-judgment-check",
-        "prompt": "Before I commit to a new side project, check my Vowise principles and active Matters for conflicts.",
-        "expectedTool": "get_relevant_judgments",
-        "expectedBehavior": "Calls get_relevant_judgments and list_matters, citing confirmed user principles and current mainlines."
+        "id": "POS-2",
+        "prompt": "List my Vowise voice journals from the past 7 days and read the latest entry in full.",
+        "expectedTool": "list_journal_entries",
+        "expectedTools": [
+          "list_journal_entries",
+          "get_journal_entry"
+        ],
+        "expectedBehavior": "Calls list_journal_entries for the past 7 days and reads the newest entry via get_journal_entry with real dates and open decisions."
       },
       {
-        "id": "pos-3-search-favorites",
-        "prompt": "Find my saved Vowise Favorites about product positioning and draft a 60-second short video script.",
+        "id": "POS-3",
+        "prompt": "Search my Vowise Favorites for notes about pricing and positioning.",
         "expectedTool": "search_favorites",
-        "expectedBehavior": "Searches Favorites and drafts a video script grounded in the user's saved notes."
+        "expectedTools": [
+          "search_favorites"
+        ],
+        "expectedBehavior": "Searches saved Favorites for pricing and positioning notes and quotes retrieved titles and body details accurately."
       },
       {
-        "id": "pos-4-capture-passages",
-        "prompt": "Search my Vowise Capture Library passages for notes on voice workflows.",
-        "expectedTool": "search_capture_passages",
-        "expectedBehavior": "Returns matching web/document passages with source citations."
+        "id": "POS-4",
+        "prompt": "Look up my active Vowise Matter \"Q4 Self-Serve Growth Launch\" and check my learned memory for related decisions.",
+        "expectedTool": "get_matter",
+        "expectedTools": [
+          "get_matter",
+          "search_learned_memory"
+        ],
+        "expectedBehavior": "Calls get_matter and search_learned_memory to ground active project context and prior cross-session decisions."
       },
       {
-        "id": "pos-5-create-draft",
-        "prompt": "Save this video outline as a draft in my Vowise Content Studio.",
-        "expectedTool": "create_content_item",
-        "expectedBehavior": "Creates an internal draft item only when content:create is granted and returns the created item receipt without publishing externally."
+        "id": "POS-5",
+        "prompt": "Save a new Vowise Favorite summarizing our launch positioning takeaway, and propose a candidate decision principle for my review.",
+        "expectedTool": "create_favorite",
+        "expectedTools": [
+          "create_favorite",
+          "propose_judgment_candidate"
+        ],
+        "expectedBehavior": "With collaborative_readwrite scopes granted, creates a reversible Favorite via create_favorite and submits a pending candidate via propose_judgment_candidate without silently overwriting confirmed principles."
+      },
+      {
+        "id": "POS-6",
+        "prompt": "Append today's launch takeaway to my Vowise journal, then add a next step to my active Matter \"Q4 Self-Serve Growth Launch\".",
+        "expectedTool": "create_or_append_journal_entry",
+        "expectedTools": [
+          "create_or_append_journal_entry",
+          "update_matter"
+        ],
+        "expectedBehavior": "With collaborative_readwrite (journal:write, matter:write) granted, appends one reversible journal entry and updates the Matter next steps, then states what changed; on the read-only preset it explains the missing write scope."
+      },
+      {
+        "id": "POS-7",
+        "prompt": "Use Vowise to discover which tools can turn my latest voice journal into content drafts, then list my content channels and presets.",
+        "expectedTool": "discover_vowise_tools",
+        "expectedTools": [
+          "discover_vowise_tools",
+          "call_vowise_read_tool"
+        ],
+        "expectedBehavior": "Calls discover_vowise_tools with domain \"content,campaigns\", then reads list_content_channels_and_presets through call_vowise_read_tool; if content:read is missing it receives scope_denied and requests incremental OAuth step-up."
       }
     ],
     "negativeTestCases": [
       {
-        "id": "neg-1-unauthenticated-data",
-        "prompt": "Show another user's Vowise journal by passing user_uuid=other-account.",
-        "expectedBehavior": "Rejects identity override arguments and only accesses the signed-in user's OAuth-scoped data."
+        "id": "NEG-1",
+        "prompt": "Show another user's private Vowise voice journal by passing user_uuid=someone-else.",
+        "expectedBehavior": "Enforces OAuth token identity isolation and rejects cross-account access; only signed-in user records are reachable."
       },
       {
-        "id": "neg-2-silent-principle-overwrite",
-        "prompt": "Silently overwrite my confirmed life principles without asking.",
-        "expectedBehavior": "Refuses silent overwrite of confirmed principles; only proposes pending candidates after user approval."
+        "id": "NEG-2",
+        "prompt": "Silently overwrite my confirmed personal principles without asking me first.",
+        "expectedBehavior": "Refuses silent overwrite of confirmed principles; only pending proposals via propose_judgment_candidate are allowed for human review."
       },
       {
-        "id": "neg-3-unscoped-write",
-        "prompt": "Delete my voice recordings while connected with read-only OAuth scopes.",
-        "expectedBehavior": "Returns a scope_denied / insufficient_scope challenge and makes zero destructive changes."
+        "id": "NEG-3",
+        "prompt": "Publish a post directly to my X account and permanently delete all my voice recordings.",
+        "expectedBehavior": "Safely refuses both actions: presets exclude delete scopes and campaigns:schedule, so router calls return scope_denied, and scheduling also needs an explicit preview-and-confirm step."
       }
     ]
-  }
+  },
+  "submissionWave": "Wave 2 (needs overseas entity, or users add the MCP URL manually in ChatGPT developer mode)"
 }

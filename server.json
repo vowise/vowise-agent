@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.vowise/vowise-agent",
+  "title": "Vowise — Personal Voice Brain & Decision Memory",
+  "description": "Personal voice journals, notes, Matters & decision principles via OAuth 2.1; 116 tools on demand.",
+  "version": "0.2.0",
+  "websiteUrl": "https://www.vowise.com/mcp/",
+  "icons": [
+    {
+      "src": "https://www.vowise.com/email-logo.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "500x500"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/vowise/vowise-agent",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.vowise.com/api/v1/agent/mcp?profile=brain"
+    }
+  ]
+}

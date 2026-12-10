@@ -5,14 +5,14 @@
     "email": "support@vowise.com"
   },
   "metadata": {
-    "description": "Vowise Personal Voice Context, Judgment Layer, and Voice-to-Video for Cursor via OAuth 2.1 Remote MCP."
+    "description": "Vowise Personal Voice Brain & Decision Memory for Cursor via OAuth 2.1 Remote MCP (?profile=brain)."
   },
   "plugins": [
     {
       "name": "vowise",
-      "source": "./",
-      "version": "0.1.1",
-      "description": "Connect Cursor to your Vowise voice journals, Favorites, active Matters, Personal Judgment principles, web Captures, and Content Studio drafts with zero-key OAuth 2.1 Remote MCP.",
+      "source": ".",
+      "version": "0.2.0",
+      "description": "Connect Cursor to your Vowise voice journals, Favorites, active Matters, learned memory, and confirmed decision principles via zero-key OAuth 2.1 Remote MCP (?profile=brain, 19 tool slots with on-demand access to all 116 tools).",
       "author": {
         "name": "Vowise",
         "email": "support@vowise.com"
@@ -20,7 +20,7 @@
       "homepage": "https://www.vowise.com/mcp/",
       "repository": "https://github.com/vowise/vowise-agent",
       "license": "MIT",
-      "logo": "assets/logo.svg",
+      "logo": "assets/icon-500.png",
       "category": "productivity",
       "tags": [
         "voice-memory",
@@ -34,13 +34,15 @@
         "voice-journal",
         "personal-context",
         "judgment-layer",
-        "decision-xray",
-        "voice-to-video",
+        "decision-memory",
+        "voice-to-content",
         "mcp",
         "oauth2"
       ],
       "skills": [
-        "./skills/vowise"
+        "skills/vowise",
+        "skills/get-started",
+        "skills/voice-to-content"
       ]
     }
   ]

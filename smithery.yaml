@@ -1,0 +1,31 @@
+# Smithery CLI publish command (smithery.ai/new returns 404 in 2026):
+#   npm i -g smithery@latest && smithery auth login
+#   smithery mcp publish https://www.vowise.com/api/v1/agent/mcp?profile=brain -n vowise/vowise-agent
+version: '0.2.0'
+name: '@vowise/vowise-agent'
+title: 'Vowise — Personal Voice Brain & Decision Memory'
+description: 'Official Vowise Remote MCP (?profile=brain: 16 core tools + 3 router tools = 19 slots, reaching all 116 visible tools on demand). Connect AI assistants to voice journals, Favorites, active Matters, learned memory, and decision principles via OAuth 2.1 + PKCE with 7 default read-only scopes.'
+homepage: 'https://www.vowise.com/mcp/'
+supportUrl: 'https://www.vowise.com/contact/'
+privacyPolicyUrl: 'https://www.vowise.com/privacy-policy/'
+termsOfServiceUrl: 'https://www.vowise.com/terms-of-service/'
+transport: http
+url: 'https://www.vowise.com/api/v1/agent/mcp?profile=brain'
+fullWorkspaceUrl: 'https://www.vowise.com/api/v1/agent/mcp'
+auth:
+  type: oauth2
+  discoveryUrl: 'https://www.vowise.com/.well-known/oauth-authorization-server'
+  protectedResourceMetadataUrl: 'https://www.vowise.com/.well-known/oauth-protected-resource/api/v1/agent/mcp'
+  dynamicClientRegistration: true
+  pkce: S256
+  defaultPreset: personal_brain_readonly
+  defaultScopes:
+    - about_me:read
+    - memory:read
+    - matter:read
+    - judgment:read
+    - journal:read
+    - records:read
+    - favorites:read
+  collaborativePreset: collaborative_readwrite
+  collaborativeScopeCount: 13
