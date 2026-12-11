@@ -6,7 +6,7 @@
 
 **Personal Voice Brain & Decision Memory for AI Agents (Zero-Key OAuth 2.1 Remote MCP + Skills + MIT CLI).**
 
-[![vowise/vowise-agent MCP server](https://glama.ai/mcp/servers/@vowise/vowise-agent/badge.svg)](https://glama.ai/mcp/servers/@vowise/vowise-agent)
+[![vowise/vowise-agent MCP server](https://glama.ai/mcp/servers/vowise/vowise-agent/badges/score.svg)](https://glama.ai/mcp/servers/vowise/vowise-agent)
 [![skills.sh](https://skills.sh/b/vowise/vowise-agent)](https://skills.sh/vowise/vowise-agent)
 [![Install Vowise MCP in Cursor](https://cursor.com/deeplink/mcp-install-dark.svg)](cursor://anysphere.cursor-deeplink/mcp/install?name=vowise&config=eyJ1cmwiOiJodHRwczovL3d3dy52b3dpc2UuY29tL2FwaS92MS9hZ2VudC9tY3A%2FcHJvZmlsZT1icmFpbiJ9)
 
